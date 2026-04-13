@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gyakorlatias Angol — British vs American Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE"></script>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; background: #FAF8F3; }
+    * { box-sizing: border-box; }
+
+    .page { background: #FAF8F3; font-family: 'Nunito', sans-serif; width: 100%; max-width: 680px; margin: 0 auto; min-height: 100vh; }
+
+    .hero { background: #E8724A; padding: clamp(.9rem,3.5vw,1.8rem) clamp(.8rem,3vw,1.4rem); text-align: center; }
+    .logo-top { font-family: 'Patrick Hand', cursive; font-size: clamp(10px,2.5vw,16px); letter-spacing: .25em; color: rgba(255,255,255,.92); text-transform: uppercase; margin-bottom: 6px; }
+    .logo-letters { display: flex; justify-content: center; gap: clamp(4px,1.2vw,8px); margin-bottom: 8px; }
+    .ll { width: clamp(34px,8vw,54px); height: clamp(38px,9vw,60px); border-radius: clamp(8px,2vw,14px); border: 2.5px solid rgba(255,255,255,.45); display: flex; align-items: center; justify-content: center; font-family: 'Patrick Hand', cursive; font-size: clamp(20px,5vw,32px); color: #fff; font-weight: 700; flex-shrink: 0; }
+    .ll-A { background: #C0436E; } .ll-N { background: #2D3E9E; } .ll-G { background: #1a6b3a; } .ll-O { background: #A86810; } .ll-L { background: #1255A0; }
+    .hero-sub { font-family: 'Patrick Hand', cursive; font-size: clamp(11px,2.8vw,17px); color: #fff; font-style: italic; }
+
+    .flag-strip { height: 5px; display: flex; }
+    .fs1{flex:1;background:#CF142B;}.fs2{flex:1;background:#fff;}.fs3{flex:1;background:#003087;}.fs4{flex:1;background:#fff;}.fs5{flex:1;background:#CF142B;}
+
+    .vs-row { display: flex; align-items: center; justify-content: center; gap: clamp(6px,2vw,16px); padding: clamp(.5rem,1.8vw,1rem) .8rem; background: #1a3a6b; flex-wrap: wrap; }
+    .flag-badge { display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,.15); border: 2px solid rgba(255,255,255,.35); border-radius: 10px; padding: 4px 12px; }
+    .flag-emoji { font-size: clamp(15px,4vw,24px); }
+    .flag-word { font-family: 'Patrick Hand', cursive; font-size: clamp(13px,3vw,20px); color: #fff; }
+    .vs-badge { font-family: 'Patrick Hand', cursive; font-size: clamp(15px,4vw,24px); color: #FFD700; font-weight: 900; }
+
+    .body { padding: clamp(.8rem,2.5vw,1.3rem); }
+    .prog-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .prog-lbl { font-size: clamp(10px,2.2vw,13px); font-weight: 700; color: #B8896E; }
+    .prog-track { height: 7px; background: #EDE8DE; border-radius: 7px; overflow: hidden; margin-bottom: clamp(.8rem,2.5vw,1.2rem); }
+    .prog-fill { height: 100%; border-radius: 7px; transition: width .5s ease; }
+
+    .q-card { border-radius: clamp(12px,2.5vw,20px); border: 2px solid; padding: clamp(.85rem,2.5vw,1.5rem); margin-bottom: .7rem; }
+    .q-header { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; flex-wrap: wrap; }
+    .q-tag { font-family: 'Patrick Hand', cursive; font-size: clamp(10px,2.2vw,13px); border: 1.5px solid; border-radius: 20px; padding: 2px 10px; display: inline-block; }
+    .q-mode-badge { font-family: 'Patrick Hand', cursive; font-size: clamp(10px,2.2vw,13px); border-radius: 20px; padding: 2px 10px; display: inline-flex; align-items: center; gap: 3px; color: #fff; }
+    .q-prompt { font-size: clamp(10px,2vw,12px); font-weight: 700; color: #999; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .08em; }
+    .q-word-box { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 2px solid; border-radius: 12px; padding: clamp(6px,1.8vw,12px) clamp(10px,2.5vw,20px); margin-bottom: clamp(.7rem,2vw,1.1rem); }
+    .q-flag { font-size: clamp(16px,3.5vw,24px); }
+    .q-word { font-family: 'Patrick Hand', cursive; font-size: clamp(18px,4.5vw,28px); font-weight: 700; }
+    .speak-btn { background: none; border: none; cursor: pointer; font-size: clamp(20px,4.5vw,26px); padding: 4px 6px; line-height: 1; display: inline-flex; align-items: center; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .speak-btn:active { transform: scale(1.3); }
+    .q-ask { font-size: clamp(13px,2.8vw,16px); font-weight: 800; color: #3D2B1F; margin-bottom: clamp(.6rem,2vw,1rem); }
+
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px,1.5vw,9px); }
+    .opt { display: flex; align-items: center; gap: clamp(6px,1.5vw,11px); padding: clamp(9px,2vw,12px) clamp(8px,2vw,14px); border-radius: clamp(9px,2vw,13px); border: 2px solid; cursor: pointer; font-size: clamp(13px,2.6vw,16px); font-weight: 800; color: #3D2B1F; transition: transform .13s, background .2s; width: 100%; text-align: left; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px; }
+    .opt:hover:not(:disabled) { transform: translateX(3px); }
+    .opt:active:not(:disabled) { transform: scale(.96); }
+    .opt-key { font-family: 'Patrick Hand', cursive; font-size: clamp(12px,2.2vw,15px); width: clamp(24px,5vw,31px); height: clamp(24px,5vw,31px); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .2s, color .2s; }
+    .opt.correct-answer { background: #1D9E75 !important; border-color: #0F6E56 !important; color: #fff !important; }
+    .opt.correct-answer .opt-key { background: #0F6E56 !important; color: #fff !important; }
+    .opt.wrong-answer { background: #FFF0EE; border-color: #E8724A; color: #993C1D; }
+    .opt.wrong-answer .opt-key { background: #E8724A; color: #fff; }
+
+    .fb { font-size: clamp(11px,2.2vw,13px); margin-top: 9px; padding: 8px 12px; border-radius: 0 10px 10px 0; display: none; line-height: 1.55; font-weight: 700; }
+    .fb.show { display: block; }
+    .fb.ok { background: #E1F5EE; color: #085041; border-left: 3px solid #1D9E75; }
+    .fb.err { background: #FFF0EE; color: #993C1D; border-left: 3px solid #E8724A; }
+    .fb-speak { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; border-radius: 22px; padding: 8px 16px; cursor: pointer; font-family: 'Nunito', sans-serif; font-size: clamp(12px,2.4vw,14px); font-weight: 800; border: none; min-height: 44px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .fb-speak:active { opacity: .7; }
+    .fb-speak.ok-speak { background: #1D9E75; color: #fff; }
+    .fb-speak.err-speak { background: #E8724A; color: #fff; }
+
+    .nxt-row { display: flex; justify-content: flex-end; margin-top: .75rem; }
+    .nxt-btn { font-family: 'Patrick Hand', cursive; font-size: clamp(14px,3vw,18px); padding: clamp(9px,2vw,12px) clamp(18px,4vw,28px); color: #fff; border: none; border-radius: 11px; cursor: pointer; display: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px; transition: opacity .15s; }
+    .nxt-btn:active { opacity: .75; }
+
+    .score-wrap { padding: clamp(.8rem,2.5vw,1.5rem) 0; }
+    .score-banner { border-radius: clamp(14px,3vw,20px); padding: clamp(1rem,3.5vw,2rem) clamp(.9rem,3vw,1.5rem); border: 3px solid; }
+    .score-flags { font-size: clamp(22px,6vw,38px); margin-bottom: .4rem; letter-spacing: 5px; text-align: center; }
+    .score-headline { font-family: 'Patrick Hand', cursive; font-size: clamp(20px,5.5vw,36px); color: #fff; text-align: center; margin-bottom: .2rem; line-height: 1.2; }
+    .score-subhead { font-family: 'Patrick Hand', cursive; font-size: clamp(13px,3.2vw,20px); color: rgba(255,255,255,.92); text-align: center; margin-bottom: .8rem; line-height: 1.3; }
+    .score-stars { display: flex; justify-content: center; gap: clamp(3px,1.2vw,8px); margin-bottom: .8rem; }
+    .star { width: clamp(22px,6vw,36px); height: clamp(22px,6vw,36px); }
+    .score-ring { width: clamp(82px,20vw,110px); height: clamp(82px,20vw,110px); border-radius: 50%; border: 4px solid #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto .9rem; background: rgba(255,255,255,.18); }
+    .score-big { font-family: 'Patrick Hand', cursive; font-size: clamp(30px,8vw,44px); line-height: 1; color: #fff; }
+    .score-of { font-size: clamp(11px,2.2vw,14px); color: rgba(255,255,255,.85); font-weight: 700; }
+    .praise-box { background: rgba(255,255,255,.93); border-radius: 12px; padding: clamp(.75rem,2.5vw,1.2rem); margin-bottom: .75rem; }
+    .praise-line { font-size: clamp(12px,2.5vw,15px); font-weight: 800; color: #3D2B1F; line-height: 1.65; padding-left: 22px; position: relative; margin-bottom: 5px; }
+    .praise-line:before { content: '★'; position: absolute; left: 0; color: #E8724A; font-size: 13px; }
+    .score-nudge { font-family: 'Patrick Hand', cursive; font-size: clamp(13px,3vw,18px); color: #fff; text-align: center; margin-bottom: 1rem; line-height: 1.4; padding: 0 .4rem; }
+    .restart { font-family: 'Patrick Hand', cursive; font-size: clamp(14px,3.5vw,20px); padding: clamp(10px,2.5vw,14px) clamp(22px,5vw,40px); color: #fff; border: 2.5px solid rgba(255,255,255,.5); border-radius: 13px; cursor: pointer; background: rgba(255,255,255,.25); display: block; margin: 0 auto; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px; transition: opacity .15s; }
+    .restart:active { opacity: .75; }
+
+    @media(max-width:340px) { .opts { grid-template-columns: 1fr; } .flag-badge { padding: 3px 8px; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="logo-top">Gyakorlatias</div>
+    <div class="logo-letters">
+      <div class="ll ll-A">A</div>
+      <div class="ll ll-N">N</div>
+      <div class="ll ll-G">G</div>
+      <div class="ll ll-O">O</div>
+      <div class="ll ll-L">L</div>
+    </div>
+    <div class="hero-sub">Same thing — different word!</div>
+  </div>
+  <div class="flag-strip"><div class="fs1"></div><div class="fs2"></div><div class="fs3"></div><div class="fs4"></div><div class="fs5"></div></div>
+  <div class="vs-row">
+    <div class="flag-badge"><span class="flag-emoji">🇬🇧</span><span class="flag-word">British</span></div>
+    <div class="vs-badge">vs</div>
+    <div class="flag-badge"><span class="flag-emoji">🇺🇸</span><span class="flag-word">American</span></div>
+  </div>
+  <div class="flag-strip"><div class="fs3"></div><div class="fs2"></div><div class="fs1"></div><div class="fs2"></div><div class="fs3"></div></div>
+
+  <div class="body">
+    <div class="prog-row">
+      <span class="prog-lbl" id="plbl">1 / 14</span>
+      <span class="prog-lbl" id="slbl">0 pts</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+    <div id="qa"></div>
+    <div class="nxt-row"><button class="nxt-btn" id="nxt" onclick="next()">Next →</button></div>
+  </div>
+</div>
+
+<script>
+const THEMES=[
+  {bg:'#EEF4FF',border:'#6B8FD4',tag:'#1a3a6b',tagBg:'#dde8ff',key:'#1a3a6b',keyBg:'#b5caf4',prog:'#3060C0'},
+  {bg:'#FFF0F0',border:'#D46B6B',tag:'#8B1A1A',tagBg:'#ffe0e0',key:'#8B1A1A',keyBg:'#f4b5b5',prog:'#C03030'},
+  {bg:'#EEEDFE',border:'#7F77DD',tag:'#3C3489',tagBg:'#EEEDFE',key:'#3C3489',keyBg:'#CECBF6',prog:'#534AB7'},
+  {bg:'#E1F5EE',border:'#1D9E75',tag:'#085041',tagBg:'#E1F5EE',key:'#085041',keyBg:'#9FE1CB',prog:'#1D9E75'},
+  {bg:'#FAEEDA',border:'#BA7517',tag:'#633806',tagBg:'#FAEEDA',key:'#633806',keyBg:'#FAC775',prog:'#BA7517'},
+  {bg:'#FFF0FB',border:'#D4537E',tag:'#993556',tagBg:'#FBEAF0',key:'#993556',keyBg:'#F4C0D1',prog:'#D4537E'},
+  {bg:'#E6F1FB',border:'#378ADD',tag:'#0C447C',tagBg:'#E6F1FB',key:'#0C447C',keyBg:'#B5D4F4',prog:'#378ADD'},
+  {bg:'#FAECE7',border:'#D85A30',tag:'#712B13',tagBg:'#FAECE7',key:'#712B13',keyBg:'#F5C4B3',prog:'#D85A30'},
+  {bg:'#EEF4FF',border:'#8FA8D4',tag:'#0C3470',tagBg:'#dde8ff',key:'#0C3470',keyBg:'#b5caf4',prog:'#2050B0'},
+  {bg:'#FFF0F0',border:'#C46060',tag:'#7A1515',tagBg:'#ffe0e0',key:'#7A1515',keyBg:'#f4b5b5',prog:'#B02020'},
+  {bg:'#EEEDFE',border:'#AFA9EC',tag:'#26215C',tagBg:'#EEEDFE',key:'#26215C',keyBg:'#CECBF6',prog:'#7F77DD'},
+  {bg:'#E1F5EE',border:'#5DCAA5',tag:'#04342C',tagBg:'#E1F5EE',key:'#04342C',keyBg:'#9FE1CB',prog:'#5DCAA5'},
+  {bg:'#FAEEDA',border:'#EF9F27',tag:'#412402',tagBg:'#FAEEDA',key:'#412402',keyBg:'#FAC775',prog:'#EF9F27'},
+  {bg:'#FFF0FB',border:'#C0436E',tag:'#4B1528',tagBg:'#FBEAF0',key:'#4B1528',keyBg:'#ED93B1',prog:'#C0436E'},
+];
+
+const QS=[
+  {uk:'lift',us:'elevator',mode:'uk2us',opts:['elevator','subway','tram','cable car'],ans:0,hint:"In the UK it's a lift, in the US it's an elevator — same box that goes up and down! 🇬🇧 lift = 🇺🇸 elevator"},
+  {uk:'biscuit',us:'cookie',mode:'uk2us',opts:['brownie','donut','cookie','muffin'],ans:2,hint:'A sweet crunchy snack with tea or coffee. 🇬🇧 biscuit = 🇺🇸 cookie'},
+  {uk:'mobile phone',us:'cell phone',mode:'uk2us',opts:['cell phone','smart device','handset','cordless'],ans:0,hint:'The phone in your pocket! 🇬🇧 mobile phone = 🇺🇸 cell phone'},
+  {uk:'trousers',us:'pants',mode:'uk2us',opts:['shorts','leggings','pants','tights'],ans:2,hint:'Long clothing for your legs. 🇬🇧 trousers = 🇺🇸 pants'},
+  {uk:'chemist',us:'drugstore',mode:'uk2us',opts:['supermarket','drugstore','deli','depot'],ans:1,hint:'Where you buy medicine and toiletries. 🇬🇧 chemist = 🇺🇸 drugstore'},
+  {uk:'film',us:'movie',mode:'uk2us',opts:['show','series','movie','episode'],ans:2,hint:'You watch it at the cinema or on TV. 🇬🇧 film = 🇺🇸 movie'},
+  {uk:'sweets',us:'candy',mode:'uk2us',opts:['candy','gum','snacks','popcorn'],ans:0,hint:'Sugar-based treats kids love! 🇬🇧 sweets = 🇺🇸 candy'},
+  {uk:'taxi',us:'cab',mode:'uk2us',opts:['rideshare','cab','shuttle','van'],ans:1,hint:'You hail it on the street. 🇬🇧 taxi = 🇺🇸 cab'},
+  {us:'fries',uk:'chips',mode:'us2uk',opts:['crisps','chips','wedges','hash browns'],ans:1,hint:'Hot fried potato strips. 🇺🇸 fries = 🇬🇧 chips'},
+  {us:'apartment',uk:'flat',mode:'us2uk',opts:['terrace','semi','flat','lodge'],ans:2,hint:'A home inside a bigger building. 🇺🇸 apartment = 🇬🇧 flat'},
+  {us:'vacation',uk:'holiday',mode:'us2uk',opts:['leave','gap year','holiday','retreat'],ans:2,hint:'Time off work to relax and travel. 🇺🇸 vacation = 🇬🇧 holiday'},
+  {us:'eraser',uk:'rubber',mode:'us2uk',opts:['rubber','tippex','wiper','blotter'],ans:0,hint:'Removes pencil marks. 🇺🇸 eraser = 🇬🇧 rubber'},
+  {us:'soccer',uk:'football',mode:'us2uk',opts:['rugby','netball','football','cricket'],ans:2,hint:"The world's most popular sport with a round ball. 🇺🇸 soccer = 🇬🇧 football"},
+  {uk:'autumn',us:'fall',mode:'uk2us',opts:['winter','fall','harvest','spring'],ans:1,hint:'The season when leaves change colour. 🇬🇧 autumn = 🇺🇸 fall'},
+];
+
+const CHEERS_OK=['Remek! 🎉','Pontosan! 🎯','Szuper! 🌟','Igen! Megvan!','Fantasztikus! 🏆','Tökéletes! 💪','Ötös! ⭐','Brávó! 🎊','Ez igen! 🔥','Lángoló vagy! 🌟'];
+const CHEERS_ERR=['Majdnem! Még egy kis gyakorlás!','Ne aggódj — mindenki tanul!','Közel voltál! Legközelebb sikerül!','Semmi baj — most már tudod!'];
+
+const ENDINGS={
+  perfect:{bg:'#0F6E56',border:'#085041',headline:'TÖKÉLETES EREDMÉNY! 🏆🎉🏆',subhead:'Hivatalosan is kétnyelvű vagy! 🇬🇧🇺🇸',stars:5,
+    praises:['Minden egyes választ helyesen adtál meg — ez egyszerűen lenyűgöző!','Brit angolul és amerikai angolul is profi szinten kommunikálsz!','London vagy New York? Mindkét városban tökéletesen megállnád a helyed!','Hatalmas büszkeséggel tölthet el ez az eredmény — valóban kiemelkedő vagy!','Igazi nyelvi csillag vagy — ragyogj tovább! ⭐'],
+    nudge:'Csodálatos vagy — hívj meg egy barátot, hogy megpróbálja felülmúlni a pontszámodat!'},
+  great:{bg:'#1a3a6b',border:'#0C3470',headline:'Teljesen Fantasztikus! 🌟🎊🌟',subhead:'Valóban ismered az angolt! 🇬🇧🇺🇸',stars:4,
+    praises:['Milyen csodálatos eredmény — nagyon büszke lehetsz magadra!','Egyértelműen igazi tehetsége van az angol szókincshez!','Szinte hibátlan — csak egy-két szó még a gyakorláshoz, és tökéletes leszel!','Közel jársz ahhoz, hogy mindkét dialektust mesteri szinten urald — csak így tovább!','Brilliáns erőfeszítés — ez a fajta kitartás mindig meghozza gyümölcsét! 💪'],
+    nudge:'Még egy kör, és elérheted a tökéletes pontszámot — gyerünk, menj rá!'},
+  good:{bg:'#534AB7',border:'#3C3489',headline:'Szép Munka! 👏✨👏',subhead:'Egyre jobban megy — és milyen gyorsan! 🚀',stars:3,
+    praises:['Nagyszerű erőfeszítés — ma igazán megmutattad, mit tudsz!','Minden helyesen megválaszolt kérdés egy olyan szó, amelyet soha nem felejtesz el!','Minden egyes játékkal bővíted a szókincsed — ez igen nagy teljesítmény!','Az angol két változatát tanulni valóban lenyűgöző dolog — gratulálok!','Jó úton jársz — gyakorolj tovább, és nemsokára mindent megcsinálsz! 🌟'],
+    nudge:'Játssz újra — közelebb vagy a tökéletes pontszámhoz, mint gondolnád!'},
+  keep_going:{bg:'#E8724A',border:'#993C1D',headline:'Szép Kísérlet! 💪🌈💪',subhead:'Minden próbálkozás jobbá tesz! 🌱',stars:2,
+    praises:['Az, hogy játszottál, megmutatja, mennyire szeretnél tanulni — ez önmagában csodálatos!','Minden téves válasz ma egy olyan szó, amelyre holnap emlékezni fogsz!','Az angol tanulása egy utazás, és te már elindultál rajta — ez a lényeg!','Volt bátorságod megpróbálni — és ez sokkal többet ér, mint a pontszám!','A legsikeresebb tanulók azok, akik soha nem adják fel — és ez TE vagy! ⭐'],
+    nudge:'Játssz újra most azonnal — már többet tudsz, mint mielőtt elkezdted!'},
+};
+
+let cur=0, score=0, answered=false;
+function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+function speak(word, accent){
+  try {
+    if(typeof responsiveVoice !== 'undefined' && responsiveVoice.voiceSupport()){
+      responsiveVoice.cancel();
+      responsiveVoice.speak(word, accent==='uk' ? 'UK English Female' : 'US English Female', {rate:0.9});
+      return;
+    }
+  } catch(e){}
+  try {
+    if(window.speechSynthesis){
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = accent==='uk' ? 'en-GB' : 'en-US';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  } catch(e){}
+}
+
+function render(){
+  const t = THEMES[cur % THEMES.length];
+  document.getElementById('prog').style.width = Math.round(cur/QS.length*100)+'%';
+  document.getElementById('prog').style.background = t.prog;
+  document.getElementById('plbl').textContent = (cur+1)+' / '+QS.length;
+  document.getElementById('slbl').textContent = score+' pts';
+  if(cur >= QS.length){ showScore(); return; }
+
+  const q = QS[cur];
+  const isUK2US = q.mode==='uk2us';
+  const fromFlag = isUK2US ? '🇬🇧' : '🇺🇸';
+  const fromAccent = isUK2US ? 'uk' : 'us';
+  const fromLabel = isUK2US ? 'British word' : 'American word';
+  const toFlag = isUK2US ? '🇺🇸' : '🇬🇧';
+  const toLang = isUK2US ? 'American' : 'British';
+  const showWord = isUK2US ? q.uk : q.us;
+  const modeBg = isUK2US ? '#1a3a6b' : '#8B1A1A';
+
+  const optsHtml = q.opts.map((o,i) => `
+    <button class="opt" id="o${i}" onclick="choose(${i})" style="background:${t.bg};border-color:${t.border}">
+      <span class="opt-key" style="background:${t.keyBg};color:${t.key}">${String.fromCharCode(65+i)}</span>
+      <span class="opt-word">${o}</span>
+    </button>`).join('');
+
+  document.getElementById('qa').innerHTML = `
+    <div class="q-card" style="background:${t.bg};border-color:${t.border}">
+      <div class="q-header">
+        <span class="q-tag" style="color:${t.tag};border-color:${t.tag};background:${t.tagBg}">Question ${cur+1}</span>
+        <span class="q-mode-badge" style="background:${modeBg}">${fromFlag}→${toFlag} ${toLang}</span>
+      </div>
+      <div class="q-prompt">${fromLabel}:</div>
+      <div class="q-word-box" style="border-color:${t.border}">
+        <span class="q-flag">${fromFlag}</span>
+        <span class="q-word" style="color:${t.tag}">${showWord}</span>
+        <button class="speak-btn" onclick="speak('${showWord}','${fromAccent}')" title="Listen">🔊</button>
+      </div>
+      <div class="q-ask">${toFlag} What's the ${toLang} word?</div>
+      <div class="opts">${optsHtml}</div>
+      <div class="fb" id="fb"></div>
+    </div>`;
+
+  const nb = document.getElementById('nxt');
+  nb.style.display = 'none';
+  nb.style.background = t.tag;
+  answered = false;
+}
+
+function choose(i){
+  if(answered) return;
+  answered = true;
+  const q = QS[cur];
+  const isUK2US = q.mode==='uk2us';
+  const correctWord = isUK2US ? q.us : q.uk;
+  const correctAccent = isUK2US ? 'us' : 'uk';
+  const correctFlag = isUK2US ? '🇺🇸' : '🇬🇧';
+  const toLang = isUK2US ? 'American' : 'British';
+
+  for(let j=0; j<q.opts.length; j++){
+    const b = document.getElementById('o'+j);
+    b.disabled = true;
+    if(j===q.ans) b.classList.add('correct-answer');
+    else if(j===i) b.classList.add('wrong-answer');
+  }
+
+  const fb = document.getElementById('fb');
+  if(i===q.ans){
+    score++;
+    document.getElementById('slbl').textContent = score+' pts';
+    fb.className = 'fb show ok';
+    fb.innerHTML = `<strong>${rnd(CHEERS_OK)}</strong> ${q.hint}<br>
+      <button class="fb-speak ok-speak" onclick="speak('${correctWord}','${correctAccent}')">🔊 Tap to hear: <em>${correctWord}</em> ${correctFlag}</button>`;
+  } else {
+    fb.className = 'fb show err';
+    fb.innerHTML = `<strong>${rnd(CHEERS_ERR)}</strong> ${q.hint}<br>
+      <button class="fb-speak err-speak" onclick="speak('${correctWord}','${correctAccent}')">🔊 Tap to hear: <em>${correctWord}</em> ${correctFlag}</button>`;
+  }
+  document.getElementById('nxt').style.display = 'inline-block';
+}
+
+function next(){ cur++; render(); }
+
+function drawStars(n){
+  let h='';
+  for(let i=0; i<5; i++){
+    const f = i<n;
+    h += `<svg class="star" viewBox="0 0 34 34"><polygon points="17,3 21,13 32,13 23,20 26,31 17,25 8,31 11,20 2,13 13,13" fill="${f?'#FFD700':'rgba(255,255,255,0.3)'}" stroke="${f?'#FFD700':'rgba(255,255,255,0.4)'}" stroke-width="1.5"/></svg>`;
+  }
+  return h;
+}
+
+function showScore(){
+  const pct = score/QS.length;
+  const e = pct>=1 ? ENDINGS.perfect : pct>=.75 ? ENDINGS.great : pct>=.5 ? ENDINGS.good : ENDINGS.keep_going;
+  document.getElementById('qa').innerHTML = `
+    <div class="score-wrap">
+      <div class="score-banner" style="background:${e.bg};border-color:${e.border}">
+        <div class="score-flags">🇬🇧 🇺🇸</div>
+        <div class="score-headline">${e.headline}</div>
+        <div class="score-subhead">${e.subhead}</div>
+        <div class="score-stars">${drawStars(e.stars)}</div>
+        <div class="score-ring"><span class="score-big">${score}</span><span class="score-of">/ ${QS.length} pont</span></div>
+        <div class="praise-box">${e.praises.map(p=>`<div class="praise-line">${p}</div>`).join('')}</div>
+        <div class="score-nudge">${e.nudge}</div>
+        <button class="restart" onclick="restart()">Újra megpróbálom! 🎯</button>
+      </div>
+    </div>`;
+  document.getElementById('nxt').style.display = 'none';
+}
+
+function restart(){ cur=0; score=0; render(); }
+render();
+</script>
+</body>
+</html>
